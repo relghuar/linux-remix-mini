@@ -1,44 +1,5 @@
-/*
- * Copyright (c) 2016 ARM Ltd.
- *
- * This file is dual-licensed: you can use it either under the terms
- * of the GPL or the X11 license, at your option. Note that this dual
- * licensing only applies to this file, and not this project as a
- * whole.
- *
- *  a) This library is free software; you can redistribute it and/or
- *     modify it under the terms of the GNU General Public License as
- *     published by the Free Software Foundation; either version 2 of the
- *     License, or (at your option) any later version.
- *
- *     This library is distributed in the hope that it will be useful,
- *     but WITHOUT ANY WARRANTY; without even the implied warranty of
- *     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *     GNU General Public License for more details.
- *
- * Or, alternatively,
- *
- *  b) Permission is hereby granted, free of charge, to any person
- *     obtaining a copy of this software and associated documentation
- *     files (the "Software"), to deal in the Software without
- *     restriction, including without limitation the rights to use,
- *     copy, modify, merge, publish, distribute, sublicense, and/or
- *     sell copies of the Software, and to permit persons to whom the
- *     Software is furnished to do so, subject to the following
- *     conditions:
- *
- *     The above copyright notice and this permission notice shall be
- *     included in all copies or substantial portions of the Software.
- *
- *     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
- *     EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
- *     OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
- *     NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
- *     HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
- *     WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
- *     FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
- *     OTHER DEALINGS IN THE SOFTWARE.
- */
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+// Copyright (C) 2020 Peter Vasil <petervasil@gmail.com>
 
 /dts-v1/;
 
@@ -79,7 +40,7 @@
 		regulator-max-microvolt = <5000000>;
 		regulator-boot-on;
 		enable-active-high;
-//		gpio = <&axp_gpio 0 GPIO_ACTIVE_HIGH>;
+		gpio = <&axp_gpio 0 GPIO_ACTIVE_HIGH>;
 		status = "okay";
 	};
 
@@ -101,23 +62,6 @@
 			label = "rm1g:red:normal";
 			gpios = <&r_pio 0 8 GPIO_ACTIVE_HIGH>; // PL8
 		};
-	};
-
-	leds-axp {
-		compatible = "gpio-leds";
-		pinctrl-names = "default";
-		pinctrl-0 = <&gpio0_out &gpio1_out>;
-
-		axpled0 {
-			label = "rm1g:test:axp0";
-			gpios = <&axp_gpio 0 GPIO_ACTIVE_HIGH>;
-		};
-
-		axpled1 {
-			label = "rm1g:test:axp1";
-			gpios = <&axp_gpio 1 GPIO_ACTIVE_HIGH>;
-		};
-
 	};
 };
 
@@ -235,7 +179,7 @@
 	vmmc-supply = <&reg_dcdc1>;
 	vqmmc-supply = <&reg_eldo1>;
 	bus-width = <8>;
-	max-frequency = <100000000>;
+	max-frequency = <150000000>;
 	non-removable;
 	cap-mmc-hw-reset;
 	mmc-ddr-1_8v;
@@ -384,28 +328,26 @@
 };
 
 &reg_eldo1 {
-	regulator-always-on;
 	regulator-min-microvolt = <1800000>;
 	regulator-max-microvolt = <1800000>;
 	regulator-name = "cpvdd";
 };
 
 &reg_eldo2 {
-	regulator-always-on;
 	regulator-min-microvolt = <1800000>;
 	regulator-max-microvolt = <1800000>;
 };
 
-&reg_eldo2 {
-	regulator-always-on;
+&reg_eldo3 {
 	regulator-min-microvolt = <1800000>;
 	regulator-max-microvolt = <1800000>;
+	regulator-name = "vcc-dvdd-csi";
 };
 
 &reg_fldo1 {
-	regulator-always-on;
 	regulator-min-microvolt = <1200000>;
 	regulator-max-microvolt = <1200000>;
+	regulator-name = "vcc-1v2-hsic";
 };
 
 /*
