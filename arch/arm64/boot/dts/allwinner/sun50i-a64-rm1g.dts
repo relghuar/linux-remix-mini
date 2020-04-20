@@ -39,6 +39,7 @@
 		regulator-min-microvolt = <5000000>;
 		regulator-max-microvolt = <5000000>;
 		regulator-boot-on;
+		gpio = <&axp_gpio 0 GPIO_ACTIVE_HIGH>;
 		enable-active-high;
 		status = "okay";
 	};
