@@ -1,0 +1,8 @@
+#!/bin/sh
+if [ ! -r .config ] ; then
+	echo "Start this script from linux kernel source root!"
+	exit 1
+fi
+
+make -j9 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- INSTALL_MOD_PATH=rm1g/usr $@
+
