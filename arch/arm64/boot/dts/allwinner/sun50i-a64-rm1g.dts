@@ -40,7 +40,6 @@
 		regulator-max-microvolt = <5000000>;
 		regulator-boot-on;
 		enable-active-high;
-		gpio = <&axp_gpio 0 GPIO_ACTIVE_HIGH>;
 		status = "okay";
 	};
 
@@ -63,6 +62,7 @@
 			gpios = <&r_pio 0 8 GPIO_ACTIVE_HIGH>; // PL8
 		};
 	};
+
 };
 
 &cpu0 {
@@ -406,17 +406,6 @@
 &usb_otg {
 	dr_mode = "host";
 	status = "okay";
-};
-
-&axp_gpio {
-        gpio0_out: gpio0-out {
-                pins = "GPIO0";
-                function = "gpio_out";
-        };
-        gpio1_out: gpio1-out {
-                pins = "GPIO1";
-                function = "gpio_out";
-        };
 };
 
 &usbphy {
