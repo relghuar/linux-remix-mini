@@ -19,7 +19,7 @@ cp -a arch/arm64/boot/dts/allwinner/*.dtb rm1g/boot/dtbs/allwinner/ || exit 1
 
 echo "package..."
 rm -f rm1g/kernel.tar.gz
-tar czf rm1g/kernel.tar.gz -C rm1g boot usr || exit 1
+tar czf rm1g/kernel.tar.gz -C rm1g --owner root --group root boot usr || exit 1
 
 echo "done."
 
