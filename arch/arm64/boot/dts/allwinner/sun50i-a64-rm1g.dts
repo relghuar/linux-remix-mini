@@ -22,6 +22,14 @@
 		stdout-path = "serial0:115200n8";
 	};
 
+	ac200_pwm_clk: ac200_clk {
+		compatible = "pwm-clock";
+		#clock-cells = <0>;
+		clock-frequency = <24000000>;
+		pwms = <&r_pwm 0 42 0>;
+		status = "okay";
+	};
+
 	hdmi-connector {
 		compatible = "hdmi-connector";
 		type = "a";
@@ -112,7 +120,6 @@
 	phy-mode = "rmii";
 	phy-handle = <&ext_rmii_phy1>;
 	phy-supply = <&reg_dldo1>;
-	allwinner,tx-delay-ps = <600>;
 	status = "okay";
 };
 
@@ -127,12 +134,38 @@
 	};
 };
 
+&i2c0 {
+	clock-frequency = <400000>;
+	status = "okay";
+
+	ac200: mfd@10 {
+		compatible = "x-powers,ac200";
+		reg = <0x10>;
+		clocks = <&ac200_pwm_clk>;
+		interrupt-parent = <&pio>;
+		interrupts = <1 20 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-controller;
+		#interrupt-cells = <1>;
+		status = "okay";
+
+		ac200_ephy: phy {
+			compatible = "x-powers,ac200-ephy";
+			status = "okay";
+		};
+	};
+};
+
+&i2c0_pins {
+	bias-pull-up;
+};
+
 &i2c1 {
-	clock-frequency = <100000>;
+	clock-frequency = <400000>;
 	status = "okay";
 };
 
 &i2c1_pins {
+	bias-pull-up;
 };
 
 &mdio {
@@ -210,6 +243,10 @@
 	 *
 	 * vcc-pl-supply = <&reg_aldo2>;
 	 */
+};
+
+&r_pwm {
+	status = "okay";
 };
 
 &r_rsb {
@@ -328,6 +365,10 @@
 };
 
 &reg_eldo1 {
+	/* This regulator powers the eMMC vqmmc, and is NOT enabled by BL31 arm firmware by default!
+	   It HAS to stay always-on, otherwise it's turned off on reboot
+           and eMMC is not bootable until next power cycle! */
+	regulator-always-on;
 	regulator-min-microvolt = <1800000>;
 	regulator-max-microvolt = <1800000>;
 	regulator-name = "cpvdd";
