@@ -17,6 +17,8 @@
 #include <linux/module.h>
 #include <linux/of.h>
 
+#include <dt-bindings/reset/x-powers,ac200.h>
+
 /* Interrupts */
 #define AC200_IRQ_RTC  0
 #define AC200_IRQ_EPHY 1
