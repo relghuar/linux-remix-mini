@@ -6,7 +6,7 @@ fi
 
 _cores=`nproc`
 [ -z "${_cores}" ] && _cores=0
-let _cores=_cores+1
+_cores=$((${_cores}+1))
 
 echo "Build using ${_cores} threads..."
 
