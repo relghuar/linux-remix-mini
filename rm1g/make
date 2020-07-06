@@ -4,5 +4,11 @@ if [ ! -r .config ] ; then
 	exit 1
 fi
 
-make -j9 ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- INSTALL_MOD_PATH=rm1g/usr $@
+_cores=`nproc`
+[ -z "${_cores}" ] && _cores=0
+let _cores=_cores+1
+
+echo "Build using ${_cores} threads..."
+
+make -j${_cores} ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- INSTALL_MOD_PATH=rm1g/usr $@
 
